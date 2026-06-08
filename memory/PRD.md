@@ -3,61 +3,66 @@
 ## Original problem statement
 Build a landing page for an enterprise analytics/insights demo platform based on three
 provided React components (`TabStoryCard`, `OverallAssessmentCard`, `NextTabCard`).
-"Create a best enterprise design for the given code."
+"Create a best enterprise design for the given code." User then asked for a **full
+restructure** in iteration 2: completely different background, fonts, padding, layout.
 
 ## User choices
-- **Theme**: Light + colourful (random accent per chapter)
-- **Subject**: Generic enterprise analytics/insights demo (placeholder narrative)
-- **Scope**: Landing page + full multi-tab dashboard
-- **Interactivity**: Functional tab switching between chapters
-- **Backend**: FastAPI + MongoDB serving chapter content
+- Theme: Light + colourful (random accent per chapter)
+- Subject: Generic enterprise analytics/insights demo
+- Scope: Landing page + full multi-tab dashboard
+- Interactivity: Functional tab switching between chapters
+- Backend: FastAPI + MongoDB serving chapter content
 
 ## Architecture
-- **Backend** (`/app/backend/server.py`): FastAPI app exposing `/api/chapters` and
-  `/api/chapters/{id}`; seeds 5 chapters into MongoDB on startup. Status check endpoints
-  preserved.
-- **Frontend** (`/app/frontend/src/App.js`): Single-page React landing built with
-  framer-motion, lucide-react. Fetches chapters from `${REACT_APP_BACKEND_URL}/api/chapters`
-  on mount, drives all sections from that data.
-- **Design system**: Light editorial Swiss/Bauhaus aesthetic. Fonts: Fraunces (display
-  serif), IBM Plex Sans (body), JetBrains Mono (giant numerals). Five per-chapter accent
-  colors: Cobalt #2563EB, Solar Orange #F97316, Magenta #DB2777, Emerald #10B981,
-  Violet #8B5CF6. Active chapter's accent is injected as `--accent` CSS variable on
-  `documentElement` so all cards, pills, headings, buttons, ghost numerals re-tint in
-  unison.
+- Backend (`/app/backend/server.py`): FastAPI app exposing `/api/chapters` and
+  `/api/chapters/{id}`. Seeds 5 chapters into MongoDB on startup. Status endpoints preserved.
+- Frontend (`/app/frontend/src/App.js`): Single-page React landing built with framer-motion
+  + lucide-react. Fetches chapters from `${REACT_APP_BACKEND_URL}/api/chapters` on mount,
+  drives every section from that data.
 
-## User personas
-- **Strategy / corporate development reader** browsing a research report.
-- **Board / C-suite** scanning chapter headlines + Overall Insights blurbs.
+## Design history
+### v1 — Swiss Editorial (replaced)
+Light warm off-white, Fraunces serif headlines, JetBrains Mono numerals, horizontal
+top tab bar with colored pill backgrounds, soft rounded cards.
 
-## What's been implemented (Jan 2026)
-- Sticky header with brand mark (re-tints with active accent), nav links, "Request briefing" CTA.
-- Hero section: editorial headline (Fraunces 900 italic display), eyebrow pill, dual CTA,
-  decorative panel with the active chapter's giant JetBrains Mono numeral and dashed rings.
-- Stats strip (412 operators / 38% cycle compression / 5 chapters).
-- Sticky tab bar with 5 colored tabs, framer-motion micro-interactions (whileHover lift).
-- `TabStoryCard`: chapter pill, category, large mono numeral, headline, intro,
-  "What to watch for" 3-column grid with red→accent arrows, ghost background numeral.
-- `OverallAssessmentCard`: 6px accent left border, inline bold/italic markdown rendering.
-- `NextTabCard`: faded ghost numeral, "Up Next" pill, headline + intro,
-  "Continue reading" button (loops back from chapter 5 → chapter 1).
-- Footer with brand recap + 3 link columns.
-- Subtle SVG grain overlay across the page.
-- Per-chapter dynamic accent propagation via CSS variable.
+### v2 — Neo-Editorial Brutalist (current, Jan 2026)
+- Background: cream paper (#F1ECDF) with a per-chapter pastel **wash** (amber, hot
+  pink, mint, sky, lilac) bleeding from the corners; halftone dot overlay across the page.
+- Layout: top dark **ticker strip** (live indicator) + editorial masthead with italic-serif
+  brand + asymmetric hero with a "dossier" panel + **vertical left sidebar**
+  Table-of-Contents nav (not a horizontal tab bar).
+- Fonts: **Instrument Serif** italic for display, **Space Grotesk** for body,
+  **DM Mono** for numerals/labels.
+- StoryCard: chapter pill in accent color, hatched colored numeral plate on the left
+  (square, hard offset shadow), drop-cap intro on the right, 3-column "What to watch
+  for" grid with hard 2px borders and per-cell signal index.
+- OverallCard: dark ink-on-paper pull-quote with giant serif “ ornament,
+  offset 12px solid accent shadow.
+- NextTabCard: newspaper-coupon style — accent-filled numeral block | middle copy |
+  full-height dark CTA button on the right; perforated top edge.
+- Per-chapter ACCENT + WASH overrides on frontend (burnt orange / raspberry / forest /
+  royal / deep violet) propagated via `--accent` and `--wash` CSS variables on
+  `documentElement`.
+- Brutalist 4-8-12px hard-offset shadows, 2px ink rules, generous asymmetric padding.
 
-## Testing
-- `iteration_1.json`: backend 100% (9/9 pytest), frontend 100% (Playwright). No issues.
+## What's been implemented
+- Backend: 5-chapter seed, list + detail + 404, status check endpoints. (iteration 1)
+- Frontend v1 (replaced) and v2 redesign (iteration 2).
+- Test IDs preserved across both designs.
+
+## Testing history
+- iteration_1.json: backend 100% (9/9 pytest), frontend 100% (Playwright). No issues.
+- iteration_2.json: backend 100% (9/9 pytest), frontend 100% (Playwright). No issues.
 
 ## Backlog
-- **P1**: Add a `/methodology` route or accordion explaining data sources.
-- **P1**: Email capture / "Download the dataset" gating modal.
-- **P2**: Server-side admin to upsert chapters; current seed only runs when count mismatches.
-- **P2**: Mobile gesture support — swipe between chapters on touch.
-- **P2**: Light/dark theme toggle (theme is currently light-only as user requested).
-- **P2**: Add `aria-current` on active tab + keyboard arrow navigation between tabs.
-- **P3**: Migrate FastAPI startup/shutdown hooks to lifespan API (advisory from test agent).
-- **P3**: Error / retry UI for the chapters fetch.
+- P1: Email-capture / "Download the dataset" gating modal.
+- P1: Wire actual onClick handlers for hero CTAs and nav buttons (currently no-ops).
+- P2: Admin upsert for chapters (current seed only runs on count mismatch).
+- P2: Keyboard arrow navigation between rail items + `aria-current`.
+- P2: Mobile swipe between chapters.
+- P3: Migrate FastAPI startup/shutdown to lifespan API.
+- P3: Error / retry UI for the chapters fetch.
 
 ## Next action items
-- Validate live behavior with the user; collect direction for real chapter content.
-- (Optional) Add an "Email me the full report" capture form — see enhancement in finish summary.
+- Replace placeholder narrative with the real "Vol. 09" report copy.
+- Consider adding lead capture in hero + Continue button.
